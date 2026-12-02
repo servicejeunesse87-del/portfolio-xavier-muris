@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Direction Jeunesse — Xavier MURIS</title>
+  <style>
+    :root {
+      --bg-dark: #0B1120;
+      --bg-card: rgba(17, 24, 39, 0.85);
+      --bg-card-light: rgba(24, 33, 53, 0.9);
+      --border: rgba(51, 65, 85, 0.6);
+      --text-white: #F8FAFC;
+      --text-light: #CBD5E1;
+      --text-muted: #94A3B8;
+      --cyan: #06B6D4;
+      --teal: #14B8A6;
+      --violet: #8B5CF6;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.08) 0%, transparent 45%);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* TOP NAVBAR */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 1000;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+    }
+    .topbar-brand .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--text-white);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn.active {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* PROGRESS BAR */
+    .progress-track {
+      position: fixed;
+      top: 58px; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      z-index: 999;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      width: 7.14%;
+      transition: width 0.3s ease;
+    }
+
+    /* PRESENTATION CONTAINER */
+    .deck {
+      padding-top: 76px;
+      padding-bottom: 84px;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* SLIDE CARD */
+    .slide {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(11, 17, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 40px 28px;
+      margin-bottom: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    body.mode-slides .slide {
+      display: none;
+      margin-bottom: 0;
+      animation: fadeSlide 0.35s ease;
+    }
+    body.mode-slides .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SLIDE HEADER */
+    .slide-header {
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding-bottom: 14px;
+    }
+    .slide-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .slide-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .slide-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    /* GRIDS & CARDS */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-asym-right { display: grid; grid-template-columns: 1.25fr 1.15fr 0.9fr; gap: 20px; flex: 1; }
+    .grid-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; flex: 1; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.highlight-cyan { border-color: rgba(6, 182, 212, 0.45); background: var(--bg-card-light); }
+    .card.highlight-violet { border-color: rgba(139, 92, 246, 0.45); background: var(--bg-card-light); }
+    .card.highlight-teal { border-color: rgba(20, 184, 166, 0.45); background: var(--bg-card-light); }
+    .card.highlight-amber { border-color: rgba(245, 158, 11, 0.45); background: var(--bg-card-light); }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .c-cyan { color: var(--cyan); }
+    .c-teal { color: var(--teal); }
+    .c-violet { color: var(--violet); }
+    .c-amber { color: var(--amber); }
+    .c-emerald { color: var(--emerald); }
+
+    .point-item { margin-bottom: 12px; }
+    .point-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 3px;
+    }
+    .point-desc {
+      font-size: 0.86rem;
+      color: var(--text-light);
+      line-height: 1.42;
+      padding-left: 18px;
+    }
+
+    /* IMAGES */
+    .visual-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 10px;
+    }
+    .visual-box img {
+      max-width: 100%;
+      max-height: 390px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .visual-box img:hover { transform: scale(1.02); }
+
+    /* COVER SPECIFIC */
+    .cover-hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+    }
+    .cover-name {
+      font-size: 3.1rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #F8FAFC, #38BDF8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .cover-role {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+    .cover-quote {
+      font-style: italic;
+      color: var(--text-light);
+      border-left: 3px solid var(--cyan);
+      padding-left: 14px;
+      margin-bottom: 24px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-box {
+      background: var(--bg-card-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--cyan); }
+    .kpi-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-white); margin-top: 2px; }
+    .kpi-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+    .logos-strip {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .logos-strip img {
+      height: 46px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+    }
+
+    /* TIMELINE CHESS */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .step-card {
+      background: var(--bg-card-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .step-year {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .step-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .step-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* SLIDE FOOTER */
+    .slide-footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* BOTTOM NAVIGATION (SLIDES MODE) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    body.mode-scroll .bottom-nav { display: none; }
+
+    .nav-counter {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-light);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 30px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    }
+
+    @media (max-width: 980px) {
+      .grid-2, .grid-3, .grid-4, .grid-asym-right, .grid-split, .cover-hero, .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .slide { padding: 24px 20px; min-height: auto; }
+    }
+  </style>
+</head>
+<body class="mode-slides">
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>PORTFOLIO DIRECTION JEUNESSE</span>
+      <span class="badge">XAVIER MURIS</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="btn active" id="btnModeSlides" onclick="setMode('slides')">📽️ Mode Diaporama</button>
+      <button class="btn" id="btnModeScroll" onclick="setMode('scroll')">📜 Mode Scroll Continu</button>
+      <a class="btn" href="Portfolio_Xavier_MURIS_Direction_Jeunesse.pptx" download>📥 Télécharger PPTX</a>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-slide="1">
+      <div class="cover-hero">
+        <div>
+          <div class="slide-kicker">PORTFOLIO PROFESSIONNEL & DIRECTION</div>
+          <h1 class="cover-name">Xavier MURIS</h1>
+          <div class="cover-role">Cadre de Direction & Management Associatif | Politiques Jeunesse Territoriales</div>
+          <p class="cover-quote">« L'éducation populaire augmentée : responsabilisation, confiance & rigueur méthodologique. »</p>
+
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="kpi-val">17 ANS</div><div class="kpi-lbl">Expérience Globale</div><div class="kpi-sub">Animation & territoire</div></div>
+            <div class="kpi-box"><div class="kpi-val">14 ANS</div><div class="kpi-lbl">Direction</div><div class="kpi-sub">Pilotage service & équipes</div></div>
+            <div class="kpi-box"><div class="kpi-val">40+</div><div class="kpi-lbl">Partenaires</div><div class="kpi-sub">CAF, État, Élus, Collège</div></div>
+            <div class="kpi-box"><div class="kpi-val">DEJEPS</div><div class="kpi-lbl">Niveau 6 (Bac+3)</div><div class="kpi-sub">Ingénierie & coord. (2024)</div></div>
+          </div>
+
+          <div style="font-size:0.88rem; color:var(--text-light);">
+            📍 Ambazac (87240), Haute-Vienne &nbsp;|&nbsp; 📞 06 15 35 88 62 &nbsp;|&nbsp; ✉️ xavier.muris@gmail.com &nbsp;|&nbsp; 🚗 Permis B
+          </div>
+        </div>
+        <div class="card highlight-cyan visual-box">
+          <img src="assets/photo_terrain.jpg" alt="Terrain Jeunesse CASA" onclick="openLightbox(this.src)" />
+          <div class="logos-strip">
+            <img src="assets/logo_casa.jpg" alt="CASA" />
+            <img src="assets/logo_caf.jpg" alt="CAF 87" />
+            <img src="assets/logo_ambazac.png" alt="Ambazac" />
+            <img src="assets/logo_pdn.png" alt="Promeneur du Net" />
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>1 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <div class="slide-kicker">GOUVERNANCE & VALEURS</div>
+        <h2 class="slide-title">Vision Stratégique : « L'Éducation Populaire Augmentée »</h2>
+        <p class="slide-subtitle">Concilier l'impact social tangible de terrain, la rigueur de méthode AOC et l'agilité numérique.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">01 | L'ÉMANCIPATION PAR LE FAIRE</div>
+          <div class="point-item"><div class="point-title">Passer de la consommation à la citoyenneté</div><div class="point-desc">Refus de l'animation d'occupation : chaque projet devient un tremplin d'apprentissage et d'autonomie réelle.</div></div>
+          <div class="point-item"><div class="point-title">Co-construction avec les jeunes</div><div class="point-desc">Prise de décision collective, gestion de budgets directs et régulation par les pairs.</div></div>
+        </div>
+        <div class="card highlight-teal">
+          <div class="card-kicker c-teal">02 | MÉTHODE AOC & RIGUEUR</div>
+          <div class="point-item"><div class="point-title">Approche Orientée Changement (AOC)</div><div class="point-desc">Mesurer la transformation qualitative des comportements, au-delà des simples indicateurs quantitatifs.</div></div>
+          <div class="point-item"><div class="point-title">Sécurisation des deniers publics</div><div class="point-desc">Ingénierie budgétaire hybride et conformité stricte des accueils (SDJES, CAF 87).</div></div>
+        </div>
+        <div class="card highlight-violet">
+          <div class="card-kicker c-violet">03 | LE NUMÉRIQUE AU SERVICE DE L'HUMAIN</div>
+          <div class="point-item"><div class="point-title">Présence éducative en ligne</div><div class="point-desc">Promeneur du Net (PDN) actif sur Discord, Snapchat et Instagram pour prévenir et créer le lien.</div></div>
+          <div class="point-item"><div class="point-title">Automatisation & IA éthique</div><div class="point-desc">Alléger la charge administrative (reportings, bilans) pour réinvestir le temps sur le terrain.</div></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>2 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <div class="slide-kicker">POSTURE & FORCES NATURELLES</div>
+        <h2 class="slide-title">Les 3 Talents Cardinaux : L'Équilibre du Dirigeant</h2>
+        <p class="slide-subtitle">Une dynamique vertueuse forgée dès le plus jeune âge et éprouvée sur le terrain depuis 17 ans.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">1. LE FACILITATEUR</div>
+          <div class="point-item"><div class="point-title">Connecteur Humain & Médiateur</div><div class="point-desc">« Créer le cadre sécurisant où chacun trouve sa place. »</div></div>
+          <div class="point-item"><div class="point-title">✔ Intelligence relationnelle</div><div class="point-desc">Capter les ambiances et besoins tacites sans forcer, fédérer les équipes et les partenaires.</div></div>
+        </div>
+        <div class="card highlight-amber">
+          <div class="card-kicker c-amber">2. LE STRATÈGE</div>
+          <div class="point-item"><div class="point-title">Organisateur & Architecte</div><div class="point-desc">« Penser avec plusieurs coups d'avance et structurer pérenne. »</div></div>
+          <div class="point-item"><div class="point-title">✔ Modélisation systémique</div><div class="point-desc">Passion des échecs et anticipation des contraintes budgétaires, politiques et réglementaires.</div></div>
+        </div>
+        <div class="card highlight-violet">
+          <div class="card-kicker c-violet">3. LE PÉDAGOGUE</div>
+          <div class="point-item"><div class="point-title">Transmetteur & Tuteur de Sens</div><div class="point-desc">« Faire grandir et transférer le pouvoir d'agir. »</div></div>
+          <div class="point-item"><div class="point-title">✔ Vocation éducative enracinée</div><div class="point-desc">Du brevet d'État sportif (BEESAPT) au DEJEPS et au tutorat d'animateurs et stagiaires.</div></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>3 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <div class="slide-kicker">TRAJECTOIRE & EXPÉRIENCE</div>
+        <h2 class="slide-title">« Le Parcours du Pion » : 17 Ans de Cohérence & de Progrès</h2>
+        <p class="slide-subtitle">Comme aux échecs, avancer case après case avec constance pour changer d'échelle et porter un projet global.</p>
+      </div>
+      <div class="timeline-grid">
+        <div class="step-card"><div class="step-year">1994</div><div class="step-title">Bac ES</div><div class="step-desc">Sciences éco & analyse.</div></div>
+        <div class="step-card"><div class="step-year">2004</div><div class="step-title">BEESAPT</div><div class="step-desc">Pédagogie par le sport & collège.</div></div>
+        <div class="step-card"><div class="step-year">2009</div><div class="step-title">ALSH LoKdo</div><div class="step-desc">Direction accueil 12-17 ans.</div></div>
+        <div class="step-card"><div class="step-year">2015</div><div class="step-title">Dir. Jeunesse</div><div class="step-desc">Ingénierie CAF, LAEP, CLAS.</div></div>
+        <div class="step-card"><div class="step-year">2024</div><div class="step-title">DEJEPS Niv.6</div><div class="step-desc">Coordination réseau & projets.</div></div>
+        <div class="step-card" style="border-color: var(--cyan);"><div class="step-year" style="color:var(--cyan);">DEMAIN</div><div class="step-title">La Dame</div><div class="step-desc">Direction générale & conseil.</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card visual-box"><img src="assets/chess_strip.png" alt="Parcours du Pion" onclick="openLightbox(this.src)" /></div>
+        <div class="card highlight-amber visual-box">
+          <div class="card-kicker c-amber">♟️ ÉCHECS EN FÊTE & TRANSMISSION</div>
+          <img src="assets/echecs.png" alt="Échecs en fête" onclick="openLightbox(this.src)" style="max-height:240px;" />
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>4 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <div class="slide-kicker">ÉCOSYSTÈME & INGÉNIERIE FINANCIÈRE</div>
+        <h2 class="slide-title">Pilotage Institutionnel & Mobilisation des Financements</h2>
+        <p class="slide-subtitle">Une alliance stratégique active avec plus de 40 partenaires institutionnels, éducatifs et associatifs.</p>
+      </div>
+      <div class="grid-split">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">🏛️ FINANCEURS CONTRACTUELS MAJEURS</div>
+          <div class="point-item"><div class="point-title">CAF de la Haute-Vienne (CAF 87)</div><div class="point-desc">Prestation de Service Jeunesse (PSJ 2024-2028), Innov'Jeunes, CAF Évasion, CTG & SDSF.</div></div>
+          <div class="point-item"><div class="point-title">SDJES / Préfecture & État</div><div class="point-desc">Conformité ACM (ALSH, séjours), mobilisation du FDVA et appels à projets ministériels.</div></div>
+          <div class="point-item"><div class="point-title">Conseil Départemental 87 & Communes</div><div class="point-desc">Conventions territoriales, subventions et valorisation d'infrastructures (minibus, locaux).</div></div>
+        </div>
+        <div class="card highlight-teal">
+          <div class="card-kicker c-teal">🤝 CARTOGRAPHIE DU RÉSEAU JEUNESSE (40+ PARTENAIRES)</div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">Café des Partenaires (23 pros / 19 structures), Collège Jean Moulin, Mission Locale Rurale, CRAL 87.</p>
+          <div class="visual-box"><img src="assets/reseau_partenaires.png" alt="Réseau partenaires" onclick="openLightbox(this.src)" /></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>5 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <div class="slide-kicker">DISPOSITIF PHARE N°1</div>
+        <h2 class="slide-title">Prestation de Service Jeunes (PS Jeunes) CAF 87</h2>
+        <p class="slide-subtitle">Conventionnement pluriannuel 2024-2028 articulé autour des 4 Objectifs Nationaux prioritaires de la CNAF.</p>
+      </div>
+      <div class="grid-split">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">🎯 LES 4 AXES PRIORITAIRES EN MILIEU RURAL</div>
+          <div class="point-item"><div class="point-title">✔ Axe 1 : Autonomie & Pouvoir d'Agir</div><div class="point-desc">Chantiers citoyens, autofinancement, gestion budgétaire directe lors des séjours.</div></div>
+          <div class="point-item"><div class="point-title">✔ Axe 2 : Complémentarité & Réseau</div><div class="point-desc">Co-construction avec le Collège Jean Moulin, la Mission Locale et le monde associatif.</div></div>
+          <div class="point-item"><div class="point-title">✔ Axe 3 : Aller-Vers & Non-Captifs</div><div class="point-desc">Interventions hors-les-murs, place publique, pauses méridiennes et quartiers.</div></div>
+          <div class="point-item"><div class="point-title">✔ Axe 4 : Mixité & Inclusion Sociale</div><div class="point-desc">Tarification solidaire, accueil des publics éloignés et égalité filles-garçons.</div></div>
+        </div>
+        <div class="card highlight-emerald">
+          <div class="card-kicker c-emerald">📊 BILAN DE L'INCLUSION SOCIALE</div>
+          <div class="visual-box"><img src="assets/bilan_inclusion.png" alt="Bilan inclusion sociale" onclick="openLightbox(this.src)" /></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>6 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-slide="7">
+      <div class="slide-header">
+        <div class="slide-kicker">DISPOSITIF PHARE N°2</div>
+        <h2 class="slide-title">ALSH Ados « LoKdo » & Stratégie d'Aller-Vers</h2>
+        <p class="slide-subtitle">Transformer l'accueil libre en véritable laboratoire de projets adolescents et de prévention de proximité.</p>
+      </div>
+      <div class="grid-split">
+        <div class="card highlight-amber">
+          <div class="card-kicker c-amber">⚡ DYNAMIQUE D'ACCUEIL & HORS-LES-MURS</div>
+          <div class="point-item"><div class="point-title">✔ Accueil Jeunes 12-17 ans</div><div class="point-desc">Lieu ressource de proximité, gouvernance souple et écoute active sans jugement.</div></div>
+          <div class="point-item"><div class="point-title">✔ Permanences au Collège Jean Moulin</div><div class="point-desc">Présence hebdomadaire sur la pause méridienne pour repérer les envies et lancer les Speed Projets.</div></div>
+          <div class="point-item"><div class="point-title">✔ Mobilité Rurale & Séjours</div><div class="point-desc">Utilisation du minibus pour briser l'isolement géographique des hameaux environnants.</div></div>
+        </div>
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">📈 INFOGRAPHIE LOKDO 2025</div>
+          <div class="visual-box"><img src="assets/infographie_lokdo.png" alt="Infographie LoKdo" onclick="openLightbox(this.src)" /></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>7 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 8 (ACTUALISÉE : COURTS-MÉTRAGES, MISSION LOCALE, FESTIPREV, TALENTS) -->
+    <section class="slide" data-slide="8">
+      <div class="slide-header">
+        <div class="slide-kicker">PROJETS PHARES DU TERRITOIRE</div>
+        <h2 class="slide-title">Émancipation Citoyenne : Courts-Métrages, Talents & Séjours</h2>
+        <p class="slide-subtitle">De Festiprev à la Garantie Jeunes : responsabiliser les jeunes par l'image, la scène et la co-construction.</p>
+      </div>
+      <div class="grid-asym-right">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">🎬 COURTS-MÉTRAGES & MISSION LOCALE</div>
+          <div class="point-item"><div class="point-title">✔ Partenariat Mission Locale Rurale</div><div class="point-desc">Phase collective Garantie Jeunes (2020) : clip de valorisation conçu par et pour les jeunes.</div></div>
+          <div class="point-item"><div class="point-title">✔ Légende du Colibri & Citoyenneté</div><div class="point-desc">Court-métrage « L'histoire du colibri » : 6 postes tournants (cadreur, perchman, clap, acteur).</div></div>
+          <div class="point-item"><div class="point-title">✔ Projet Festiprev (Lauréat MSA)</div><div class="point-desc">Film de prévention harcèlement & isolement par 8 jeunes avec Grand Ciel Pictures & Expression 7.</div></div>
+          <div class="point-item"><div class="point-title">✔ Speed Projets & Évaluation AOC</div><div class="point-desc">Modules réactifs de mobilisation : prise de confiance, écriture de script et cohésion mesurée.</div></div>
+        </div>
+        <div class="card highlight-violet">
+          <div class="card-kicker c-violet">🎤 GALA TALENTS & SÉJOURS CO-CONSTRUITS</div>
+          <div class="point-item"><div class="point-title">✔ Gala « Incroyables Talents »</div><div class="point-desc">Scène ouverte territoriale mobilisant familles, aînés et ados (billetterie, répétitions, régie).</div></div>
+          <div class="point-item"><div class="point-title">✔ Séjour Aubazine & Conseil de Vie (CVC)</div><div class="point-desc">Budget hybride 7 096 € (Innov'Jeunes CAF 42%), gestion démocratique et autonomie totale.</div></div>
+          <div class="point-item"><div class="point-title">✔ Défilé Solidaire « Colors Sparks »</div><div class="point-desc">Projet d'upcycling textile éco-responsable avec régie lumière et son gérée par les jeunes.</div></div>
+          <div class="point-item"><div class="point-title">✔ Reconnaissance Institutionnelle</div><div class="point-desc">Actions primées et valorisées dans les bilans annuels PS Jeunes CAF 87.</div></div>
+        </div>
+        <div class="card highlight-violet visual-box">
+          <div class="card-kicker c-violet">🌟 AFFICHE OFFICIELLE</div>
+          <img src="assets/incroyables_talents.png" alt="Incroyables Talents" onclick="openLightbox(this.src)" />
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>8 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-slide="9">
+      <div class="slide-header">
+        <div class="slide-kicker">TIERS-LIEU & INNOVATION TERRITORIALE</div>
+        <h2 class="slide-title">Tiers-Lieu Jeunes : Projet « L'Escale » & Séjours 2026</h2>
+        <p class="slide-subtitle">Créer des espaces hybrides d'expérimentation, de citoyenneté et de départ en vacances solidaires.</p>
+      </div>
+      <div class="grid-split">
+        <div class="card highlight-teal">
+          <div class="card-kicker c-teal">🏠 TIERS-LIEU « L'ESCALE »</div>
+          <div class="point-item"><div class="point-title">✔ Un Espace Modulable & Participatif</div><div class="point-desc">Co-aménagement par les jeunes, studio média, espace coworking devoirs et détente.</div></div>
+          <div class="point-item"><div class="point-title">✔ Escapade en Corrèze & Dordogne</div><div class="point-desc">Séjour culturel et sportif co-financé par les chantiers jeunes et CAF Évasion.</div></div>
+          <div class="visual-box" style="margin-top:10px;"><img src="assets/sejour_correze.png" alt="Séjour Corrèze" onclick="openLightbox(this.src)" style="max-height:200px;" /></div>
+        </div>
+        <div class="card highlight-cyan visual-box">
+          <div class="card-kicker c-cyan">✨ AMBIANCE PROJET L'ESCALE</div>
+          <img src="assets/projet_escale.png" alt="Projet Escale" onclick="openLightbox(this.src)" />
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>9 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-slide="10">
+      <div class="slide-header">
+        <div class="slide-kicker">INGÉNIERIE DE FORMATION (BAFA)</div>
+        <h2 class="slide-title">Développement d'une Filière BAFA Territoriale</h2>
+        <p class="slide-subtitle">Créer un parcours d'engagement local pour sécuriser le vivier d'animateurs et lever les freins ruraux.</p>
+      </div>
+      <div class="grid-asym-right">
+        <div class="card highlight-amber">
+          <div class="card-kicker c-amber">🎯 DIAGNOSTIC DU BESOIN & RÉPONSE</div>
+          <div class="point-item"><div class="point-title">✔ Pénurie d'Animateurs Ruraux</div><div class="point-desc">Tension structurelle pour recruter des animateurs diplômés sur le bassin d'Ambazac.</div></div>
+          <div class="point-item"><div class="point-title">✔ Freins Majeurs des Candidats</div><div class="point-desc">Coût financier du BAFA, mobilité complexe et isolement pour trouver un stage pratique.</div></div>
+        </div>
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">🛣️ PARCOURS EN 3 TEMPS</div>
+          <div class="point-item"><div class="point-title">✔ 1. Pré-engagement (15-16 ans)</div><div class="point-desc">Immersion bénévole et chantiers au sein du CASA pour tester sa vocation éducative.</div></div>
+          <div class="point-item"><div class="point-title">✔ 2. Stage Théorique (16-17 ans)</div><div class="point-desc">Session subventionnée en proximité avec l'appui des bourses CAF / communes.</div></div>
+          <div class="point-item"><div class="point-title">✔ 3. Stage Pratique & Emploi</div><div class="point-desc">Accueil tutoré sur les ALSH du CASA et intégration directe dans les équipes estivales.</div></div>
+        </div>
+        <div class="card highlight-amber visual-box">
+          <div class="card-kicker c-amber">📋 RECRUTEMENT ANIMATEURS</div>
+          <img src="assets/recrutement_bafa.png" alt="Recrutement BAFA" onclick="openLightbox(this.src)" />
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>10 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 11 (ACTUALISÉE : RADIO J'M COLLÈGE, OPEN FM, SPEED PROJETS, PDN & IA) -->
+    <section class="slide" data-slide="11">
+      <div class="slide-header">
+        <div class="slide-kicker">INNOVATION & MÉDIAS JEUNESSE</div>
+        <h2 class="slide-title">Numérique Éducatif, Radio J'M (Collège Jean Moulin) & IA</h2>
+        <p class="slide-subtitle">Promeneur du Net, studio radio partenaire Open FM et intégration éthique de l'IA générative.</p>
+      </div>
+      <div class="grid-asym-right">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">🌐 PROMENEUR DU NET & PRÉVENTION (2018-2026)</div>
+          <div class="point-item"><div class="point-title">✔ Présence Éducative Déclarée</div><div class="point-desc">Veille active et bienveillante sur Instagram, Snapchat et Discord.</div></div>
+          <div class="point-item"><div class="point-title">✔ Écoute & Lutte Cyberharcèlement</div><div class="point-desc">Espace confidentiel de parole, désamorçage précoce des situations de crise.</div></div>
+          <div class="point-item"><div class="point-title">✔ Ateliers Citoyenneté Numérique</div><div class="point-desc">Sensibilisation aux algorithmes, gestion des traces numériques et du temps d'écran.</div></div>
+          <div class="point-item"><div class="point-title">✔ Passerelle Numérique / Réel</div><div class="point-desc">Convertir un échange virtuel en accompagnement physique au service jeunesse.</div></div>
+        </div>
+        <div class="card highlight-teal">
+          <div class="card-kicker c-teal">🎙️ RADIO J'M (COLLÈGE) & SPEED PROJETS</div>
+          <div class="point-item"><div class="point-title">✔ Partenariat Radio Open FM</div><div class="point-desc">Atelier hebdomadaire au Collège Jean Moulin (pause méridienne, 24 élèves, 70-80% filles).</div></div>
+          <div class="point-item"><div class="point-title">✔ Émissions & Directs Radio</div><div class="point-desc">3 émissions annuelles, chroniques libres et couverture intégrale du Forum des Métiers.</div></div>
+          <div class="point-item"><div class="point-title">✔ Candidature Prix Médiatiks</div><div class="point-desc">Éducation aux Médias et à l'Information (EMI) reconnue par le rectorat / CLEMI.</div></div>
+          <div class="point-item"><div class="point-title">✔ Acculturation IA Responsable</div><div class="point-desc">Usage des outils génératifs pour automatiser le reporting et maximiser le temps de terrain.</div></div>
+        </div>
+        <div class="card highlight-cyan visual-box">
+          <div class="card-kicker c-cyan">📻 ATELIER RADIO & GAZETTE</div>
+          <img src="assets/radio_jm_atelier.jpg" alt="Atelier Radio J'M" onclick="openLightbox(this.src)" style="max-height:200px;" />
+          <img src="assets/gazette_jeunes.png" alt="La Gazette des Jeunes" onclick="openLightbox(this.src)" style="max-height:175px;" />
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>11 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-slide="12">
+      <div class="slide-header">
+        <div class="slide-kicker">PARENTALITÉ & COHÉSION SOCIALE</div>
+        <h2 class="slide-title">Accompagnement des Familles : LAEP ONIDOO & CLAS</h2>
+        <p class="slide-subtitle">Une posture d'écoute active bienveillante et de soutien aux compétences parentales dès la petite enfance.</p>
+      </div>
+      <div class="grid-asym-right">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">👶 LAEP « ONIDOO » (2015 – PRÉSENT)</div>
+          <div class="point-item"><div class="point-title">✔ Accueil Inconditionnel</div><div class="point-desc">Gratuit et anonyme pour les 0-4 ans accompagnés de leurs parents ou proches.</div></div>
+          <div class="point-item"><div class="point-title">✔ Écoute Active Non-Directive</div><div class="point-desc">Posture rogérienne sécurisante, prévention de l'isolement parental en milieu rural.</div></div>
+        </div>
+        <div class="card highlight-teal">
+          <div class="card-kicker c-teal">📚 CLAS (2015 – 2019)</div>
+          <div class="point-item"><div class="point-title">✔ Coordination CP à CM2</div><div class="point-desc">Accompagnement méthodologique et ludo-éducatif des élèves scolarisés.</div></div>
+          <div class="point-item"><div class="point-title">✔ Pédagogie du Détour</div><div class="point-desc">Apprentissages par le jeu, la logique et les projets culturels avec les parents.</div></div>
+        </div>
+        <div class="card highlight-cyan visual-box">
+          <div class="card-kicker c-cyan">🤝 LIEN HUMAIN & PROXIMITÉ</div>
+          <img src="assets/photo_terrain.jpg" alt="Atelier parentalité" onclick="openLightbox(this.src)" />
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>12 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide" data-slide="13">
+      <div class="slide-header">
+        <div class="slide-kicker">EXPERTISES & SAVOIR-FAIRE</div>
+        <h2 class="slide-title">Cartographie Complète des Compétences & Outils</h2>
+        <p class="slide-subtitle">Une polyvalence de direction éprouvée combinant pilotage stratégique, rigueur de gestion et maîtrise technique.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">DIRECTION & STRATÉGIE</div>
+          <div class="point-item"><div class="point-title">✔ Conception et conduite de projets de territoire</div><div class="point-desc">Diagnostic partagé, objectifs opérationnels, plans d'actions et évaluation AOC.</div></div>
+          <div class="point-item"><div class="point-title">✔ Ingénierie budgétaire & subventions</div><div class="point-desc">CAF (PSJ, Innov'Jeunes), État (FDVA, SDJES), collectivités locales.</div></div>
+        </div>
+        <div class="card highlight-teal">
+          <div class="card-kicker c-teal">GOUVERNANCE & RÉSEAU</div>
+          <div class="point-item"><div class="point-title">✔ Animation d'écosystèmes complexes</div><div class="point-desc">40+ partenaires fédérés : Café des Partenaires, comités de pilotage, CTG.</div></div>
+          <div class="point-item"><div class="point-title">✔ Représentation institutionnelle</div><div class="point-desc">Interface directe avec les élus, inspecteurs jeunesse et bailleurs sociaux.</div></div>
+        </div>
+        <div class="card highlight-violet">
+          <div class="card-kicker c-violet">MANAGEMENT HUMAIN</div>
+          <div class="point-item"><div class="point-title">✔ Conduite d'équipes pluridisciplinaires</div><div class="point-desc">Animateurs permanents, saisonniers, volontaires Service Civique et intervenants.</div></div>
+          <div class="point-item"><div class="point-title">✔ Posture responsabilisante</div><div class="point-desc">Tutorat BPJEPS / DEJEPS / BAFA et montée en compétences par la confiance.</div></div>
+        </div>
+        <div class="card highlight-amber">
+          <div class="card-kicker c-amber">OUTILS & MODERNISATION</div>
+          <div class="point-item"><div class="point-title">✔ Bureautique & Tableaux de bord</div><div class="point-desc">Suite Office avancée, suivi analytique des fréquentations et budgets.</div></div>
+          <div class="point-item"><div class="point-title">✔ Automatisation, IA & Multimédia</div><div class="point-desc">NotebookLM, workflows IA, Canva, Adobe Audition (radio) et montage vidéo.</div></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>13 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 14 -->
+    <section class="slide" data-slide="14">
+      <div class="slide-header">
+        <div class="slide-kicker">PROJECTION & OFFRE DE SERVICE</div>
+        <h2 class="slide-title">Perspectives d'Évolution : « Le Changement d'Échelle »</h2>
+        <p class="slide-subtitle">Mettre 17 ans d'expertise au service de la direction stratégique, du conseil territorial et de la transmission.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card highlight-cyan">
+          <div class="card-kicker c-cyan">DIRECTION DE STRUCTURE</div>
+          <div class="point-item"><div class="point-title">Centre Social, EVS, Tiers-Lieu</div><div class="point-desc">Piloter le projet d'animation globale en fédérant les pôles enfance, jeunesse et famille, et sécuriser l'équilibre financier.</div></div>
+        </div>
+        <div class="card highlight-teal">
+          <div class="card-kicker c-teal">CONSEIL & DÉVELOPPEMENT</div>
+          <div class="point-item"><div class="point-title">Collectivités & Territoires</div><div class="point-desc">Appui à la définition et au pilotage de la Convention Territoriale Globale (CTG) et audit méthodologique AOC.</div></div>
+        </div>
+        <div class="card highlight-violet">
+          <div class="card-kicker c-violet">TRANSMISSION & MENTORAT</div>
+          <div class="point-item"><div class="point-title">Formation & Accompagnement</div><div class="point-desc">Interventions et qualification de futurs coordonnateurs et animateurs (BPJEPS / DEJEPS / BAFA).</div></div>
+        </div>
+      </div>
+      <div class="card highlight-cyan" style="margin-top:20px; text-align:center;">
+        <div class="card-kicker c-cyan" style="margin-bottom:6px;">ÉCHANGEONS AUTOUR DE VOS ENJEUX TERRITORIAUX</div>
+        <div style="font-size:1.05rem; font-weight:700; color:var(--text-white);">
+          👤 Xavier MURIS &nbsp;|&nbsp; 📍 Ambazac (87240), Haute-Vienne (Permis B) &nbsp;|&nbsp; 📞 06 15 35 88 62 &nbsp;|&nbsp; ✉️ xavier.muris@gmail.com
+        </div>
+      </div>
+      <div class="slide-footer"><span>Xavier MURIS — Portfolio Direction Jeunesse</span><span>14 / 14</span></div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="btn" onclick="prevSlide()">◀ Précédent</button>
+    <span class="nav-counter" id="navCounter">1 / 14</span>
+    <button class="btn" onclick="nextSlide()">Suivant ▶</button>
+  </nav>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Zoom visuel" />
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+
+    function updateSlideView() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+      document.getElementById('navCounter').textContent = `${currentIndex + 1} / ${totalSlides}`;
+      const pct = ((currentIndex + 1) / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function nextSlide() {
+      if (currentIndex < totalSlides - 1) {
+        currentIndex++;
+        updateSlideView();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateSlideView();
+      }
+    }
+
+    function setMode(mode) {
+      document.body.className = mode === 'slides' ? 'mode-slides' : 'mode-scroll';
+      document.getElementById('btnModeSlides').classList.toggle('active', mode === 'slides');
+      document.getElementById('btnModeScroll').classList.toggle('active', mode === 'scroll');
+      if (mode === 'scroll') {
+        document.getElementById('progressBar').style.width = '100%';
+      } else {
+        updateSlideView();
+      }
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('mode-slides')) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevSlide();
+        }
+      }
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    updateSlideView();
+  </script>
+</body>
+</html>
